@@ -186,7 +186,7 @@ Future<void> _waitForRefresh() async {
    ```bash
    adb shell
    # Navigate to app data
-   cd /data/data/com.thevaults.customer/
+   cd /data/data/com.thevaults.user/
    rm -f access_token  # Remove the token file
    ```
    

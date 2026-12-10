@@ -5,7 +5,7 @@
 //}
 //
 //android {
-//    namespace = "com.thevaults.customer"
+//    namespace = "com.thevaults.user"
 //    compileSdk = flutter.compileSdkVersion
 //    ndkVersion = flutter.ndkVersion
 //
@@ -19,7 +19,7 @@
 ////    }
 //
 //    defaultConfig {
-//        applicationId = "com.thevaults.customer"
+//        applicationId = "com.thevaults.user"
 //        minSdk = flutter.minSdkVersion
 //        targetSdk = flutter.targetSdkVersion
 //        versionCode = flutter.versionCode
@@ -84,7 +84,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.thevaults.customer"
+    namespace = "com.thevaults.user"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -95,7 +95,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.thevaults.customer"
+        applicationId = "com.thevaults.user"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

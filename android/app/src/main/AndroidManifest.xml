@@ -43,7 +43,7 @@
             </intent-filter>
             <!-- TVS invite links (/join?ref=CODE): verified App Links, so
                  they open the app. Each host must serve
-                 /.well-known/assetlinks.json for com.thevaults.customer. -->
+                 /.well-known/assetlinks.json for com.thevaults.user. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>

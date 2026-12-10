@@ -1,4 +1,4 @@
-package com.thevaults.customer
+package com.thevaults.user
 
 import io.flutter.embedding.android.FlutterActivity
 
