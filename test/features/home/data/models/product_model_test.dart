@@ -98,4 +98,34 @@ void main() {
       expect(restored.isUltraLuxe, isTrue);
     });
   });
+
+  group('price matches web cardPrice()', () {
+    ProductModel parse(Map<String, dynamic> variant) =>
+        ProductModel.fromJson({'uuid': 'p', 'title': 't', 'variants': [variant]});
+
+    test('no sale price shows the full base price, no strike-through', () {
+      final p = parse({'basePrice': '25', 'salePrice': null});
+      expect(p.price, '\$25');
+      expect(p.oldPrice, '');
+      expect(p.discount, 0);
+    });
+
+    test('sale equal to base shows no strike-through', () {
+      final p = parse({'basePrice': '25', 'salePrice': '25'});
+      expect(p.price, '\$25');
+      expect(p.oldPrice, '');
+    });
+
+    test('a real markdown shows strike-through and discount', () {
+      final p = parse({'basePrice': '25', 'salePrice': '20'});
+      expect(p.price, '\$20');
+      expect(p.oldPrice, '\$25');
+      expect(p.discount, 20);
+    });
+
+    test('zero sale price falls back to base, both zero shows \$0', () {
+      expect(parse({'basePrice': '25', 'salePrice': '0'}).price, '\$25');
+      expect(parse({'basePrice': '0', 'salePrice': '0'}).price, '\$0');
+    });
+  });
 }

@@ -218,9 +218,11 @@ class _ServicesRow extends StatelessWidget {
 
         final cardPad = metrics.pagePadding * 0.5;
         final imageSize = cardWidth - cardPad * 2;
-        final titleHeight = metrics.serviceLabelSize * 1.3 * 1.2;
-        final descriptionHeight =
-        hasDescription ? metrics.serviceLabelSize * 1.3 * 2 : 0.0;
+        // TextPainter ceils text height to whole pixels, so match it here.
+        final titleHeight = (metrics.serviceLabelSize * 1.3 * 1.2).ceilToDouble();
+        final descriptionHeight = hasDescription
+            ? (metrics.serviceLabelSize * 1.3 * 2).ceilToDouble()
+            : 0.0;
         final buttonHeight = metrics.searchHeight * 0.62;
 
         final cardHeight = cardPad * 2 +

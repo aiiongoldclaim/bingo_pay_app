@@ -56,7 +56,11 @@ class ProductModel {
         uuid: json['uuid'] as String?,
         brand: json['brand'] as String? ?? '',
         name: json['name'] as String? ?? '',
-        price: json['price'] as String? ?? 'N/A',
+        // Old cache entries stored 'N/A' for zero prices.
+        price: switch (json['price'] as String?) {
+          null || 'N/A' => '\$0',
+          final p => p,
+        },
         oldPrice: json['oldPrice'] as String? ?? '',
         rating: json['rating'] as String? ?? '0.0',
         discount: _asInt(json['discount']) ?? 0,
@@ -96,15 +100,19 @@ class ProductModel {
       stock = _asInt(v['availableStock']) ??
           _readInventoryStock(v['inventory']) ??
           stock;
-      price =
-          double.tryParse(v['salePrice']?.toString() ?? '') ??
-          (v['price'] as num?)?.toDouble() ??
-          0.0;
-      oldPrice =
+      final base =
           double.tryParse(v['basePrice']?.toString() ?? '') ??
           (v['compareAtPrice'] as num?)?.toDouble() ??
           0.0;
-      if (oldPrice > 0 && price < oldPrice) {
+      final sale =
+          double.tryParse(v['salePrice']?.toString() ?? '') ??
+          (v['price'] as num?)?.toDouble() ??
+          0.0;
+      // Same rule as web cardPrice(): no sale price means full base price,
+      // and the strike-through only shows when there's a real markdown.
+      price = sale > 0 ? sale : base;
+      oldPrice = base > price ? base : 0.0;
+      if (oldPrice > 0) {
         discount = (((oldPrice - price) / oldPrice) * 100).round();
       }
     }
@@ -115,7 +123,7 @@ class ProductModel {
       uuid: json['uuid'] as String?,
       brand: brand?['name'] as String? ?? '',
       name: json['title'] as String? ?? '',
-      price: price > 0 ? '\$${_fmt(price)}' : 'N/A',
+      price: '\$${_fmt(price)}',
       oldPrice: oldPrice > 0 ? '\$${_fmt(oldPrice)}' : '',
       rating: averageRating.toStringAsFixed(1),
       discount: discount,

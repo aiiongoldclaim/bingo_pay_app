@@ -483,7 +483,7 @@ class _PriceRow extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                price > 0 ? '\$${formatPrice(price)}' : AppStrings.notAvailable,
+                '\$${formatPrice(price)}',
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.titleMedium.copyWith(
                   fontSize: 14.5.sp,

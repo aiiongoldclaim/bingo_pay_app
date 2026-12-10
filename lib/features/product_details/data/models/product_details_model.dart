@@ -24,8 +24,10 @@ class ProductVariant {
   });
 
   factory ProductVariant.fromJson(Map<String, dynamic> json) {
-    final salePrice = double.tryParse(json['salePrice']?.toString() ?? '') ?? 0.0;
     final basePrice = double.tryParse(json['basePrice']?.toString() ?? '') ?? 0.0;
+    final sale = double.tryParse(json['salePrice']?.toString() ?? '') ?? 0.0;
+    // Same rule as web: no sale price means the full base price, not $0.
+    final salePrice = sale > 0 ? sale : basePrice;
     final inventory = json['inventory'] as Map<String, dynamic>?;
     final availableStock = (inventory?['availableStock'] as num?)?.toInt() ?? 0;
     final attrs = (json['attributes'] as List<dynamic>?) ?? [];
@@ -116,7 +118,7 @@ class ProductDetailModel {
 
   String get oldPrice {
     final variant = selectedVariant;
-    if (variant == null || variant.basePrice <= 0) return '';
+    if (variant == null || variant.basePrice <= variant.salePrice) return '';
     return '\$${_fmt(variant.basePrice)}';
   }
 

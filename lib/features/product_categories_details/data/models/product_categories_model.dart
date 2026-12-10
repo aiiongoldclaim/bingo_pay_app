@@ -63,11 +63,15 @@ class ListingProductModel {
     double? originalPrice;
     if (variants.isNotEmpty) {
       final v = variants.first as Map<String, dynamic>;
-      price = double.tryParse(v['salePrice']?.toString() ?? '') ??
+      final base = double.tryParse(v['basePrice']?.toString() ?? '') ??
+          (v['compareAtPrice'] as num?)?.toDouble() ??
+          0.0;
+      final sale = double.tryParse(v['salePrice']?.toString() ?? '') ??
           (v['price'] as num?)?.toDouble() ??
           0.0;
-      originalPrice = double.tryParse(v['basePrice']?.toString() ?? '') ??
-          (v['compareAtPrice'] as num?)?.toDouble();
+      // Same rule as web cardPrice(): see ProductModel.fromJson.
+      price = sale > 0 ? sale : base;
+      originalPrice = base > price ? base : null;
     }
 
     final brand = json['brand'] as Map<String, dynamic>?;
