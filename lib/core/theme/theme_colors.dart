@@ -401,6 +401,18 @@ class ThemeColors {
   static const Color vaultLoginFieldBorder = Color(0xFFE8D7BC);
   static const Color vaultLoginDivider = Color(0xFFDCD6CF);
 
+  static const Color vaultLoginNight = Color(0xFF060407);
+  static const Color vaultLoginFieldFillDark = Color(0xFF110C13);
+  static const Color vaultLoginFieldBorderDark = Color(0xFF5E4A3A);
+  static const Color vaultLoginDividerDark = Color(0xFF38383B);
+  static const Color vaultLoginButtonBorderDark = Color(0xFFA58988);
+
+  static const LinearGradient vaultLoginButtonDark = LinearGradient(
+    colors: [Color(0xFF2E0E44), Color(0xFF451955)],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
+
   static const LinearGradient vaultLoginButton = LinearGradient(
     colors: [Color(0xFF6A3A8C), Color(0xFF4A2066)],
     begin: Alignment.topCenter,

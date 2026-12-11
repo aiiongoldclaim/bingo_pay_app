@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import '../../../../core/constants/image_constants.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/theme/app_theme_colors.dart';
 import '../../../../core/theme/theme_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_interaction_blocker.dart';
@@ -89,8 +90,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
+
     return Scaffold(
-      backgroundColor: ThemeColors.vaultLoginCream,
+      backgroundColor: c.vaultLoginBackground,
       resizeToAvoidBottomInset: false,
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
@@ -115,9 +118,12 @@ class _LoginScreenState extends State<LoginScreen> {
           return AppInteractionBlocker(
             isBlocking: state is AuthLoading,
             child: AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.dark.copyWith(
+              value: (c.isDark
+                      ? SystemUiOverlayStyle.light
+                      : SystemUiOverlayStyle.dark)
+                  .copyWith(
                 statusBarColor: Colors.transparent,
-                systemNavigationBarColor: ThemeColors.vaultLoginCream,
+                systemNavigationBarColor: c.vaultLoginBackground,
               ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -136,6 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: topW,
                         child: const VaultCornerArt(
                           asset: AppImages.vaultLoginCornerTop,
+                          darkAsset: AppImages.vaultLoginCornerTopDark,
                           corner: Alignment.topRight,
                         ),
                       ),
@@ -145,6 +152,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: bottomW,
                         child: const VaultCornerArt(
                           asset: AppImages.vaultLoginCornerBottom,
+                          darkAsset: AppImages.vaultLoginCornerBottomDark,
                           corner: Alignment.bottomLeft,
                         ),
                       ),
@@ -201,6 +209,8 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildHeader(BuildContext context, AuthMetrics m) {
+    final c = context.colors;
+
     return Column(
       children: [
         VaultGoldShader(
@@ -215,19 +225,28 @@ class _LoginScreenState extends State<LoginScreen> {
           fontSize: m.brandTitle * 1.75,
           showDiamond: false,
           tagline: 'TIMELESS LUXURY FOR YOU',
-          taglineColor: ThemeColors.vaultInk,
+          taglineColor: c.vaultAuthTitle,
+          tailColor: c.isDark ? c.vaultAuthTitle : null,
         ),
         SizedBox(height: m.fieldGap),
         Container(width: 64, height: 1.5, color: ThemeColors.vaultGold),
         SizedBox(height: m.blockGap),
-        Text(
-          'Welcome Back',
+        Text.rich(
+          TextSpan(
+            text: 'Welcome ',
+            children: [
+              TextSpan(
+                text: 'Back',
+                style: TextStyle(color: c.vaultAuthTitleAccent),
+              ),
+            ],
+          ),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: kVaultSerif,
             fontSize: m.heroTitle * 1.1,
             fontWeight: FontWeight.w600,
-            color: ThemeColors.vaultInk,
+            color: c.vaultAuthTitle,
           ),
         ),
         SizedBox(height: m.fieldGap * 0.4),
@@ -238,7 +257,7 @@ class _LoginScreenState extends State<LoginScreen> {
             fontFamily: 'Inter',
             fontSize: m.linkText,
             height: 1.5,
-            color: ThemeColors.vaultBody,
+            color: c.vaultAuthBody,
           ),
         ),
       ],
@@ -251,6 +270,8 @@ class _LoginScreenState extends State<LoginScreen> {
     required IconData icon,
     Widget? suffix,
   }) {
+    final c = context.colors;
+
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.sp),
@@ -263,17 +284,17 @@ class _LoginScreenState extends State<LoginScreen> {
         fontFamily: 'Poppins',
         fontWeight: FontWeight.w500,
         fontSize: m.linkText + 1,
-        color: ThemeColors.vaultBody,
+        color: c.vaultAuthBody,
       ),
       filled: true,
-      fillColor: ThemeColors.vaultLoginFieldFill,
+      fillColor: c.vaultAuthFieldFill,
       contentPadding: EdgeInsets.symmetric(
         horizontal: m.pagePadH,
         vertical: m.buttonHeight * 0.22,
       ),
       prefixIcon: Padding(
         padding: EdgeInsets.only(left: m.pagePadH, right: m.pagePadH * 0.7),
-        child: Icon(icon, size: 22, color: ThemeColors.vaultInk),
+        child: Icon(icon, size: 22, color: c.vaultAuthFieldIcon),
       ),
       isDense: true,
       prefixIconConstraints: const BoxConstraints(minWidth: 0),
@@ -284,24 +305,26 @@ class _LoginScreenState extends State<LoginScreen> {
               padding: EdgeInsets.only(right: m.pagePadH * 0.4),
               child: suffix,
             ),
-      border: border(ThemeColors.vaultLoginFieldBorder),
-      enabledBorder: border(ThemeColors.vaultLoginFieldBorder),
+      border: border(c.vaultAuthFieldBorder),
+      enabledBorder: border(c.vaultAuthFieldBorder),
       focusedBorder: border(ThemeColors.vaultGold, 1.5),
-      errorBorder: border(ThemeColors.red),
-      focusedErrorBorder: border(ThemeColors.red, 1.5),
+      errorBorder: border(c.error),
+      focusedErrorBorder: border(c.error, 1.5),
       errorStyle: TextStyle(
         fontFamily: 'Inter',
         fontSize: m.footerText,
-        color: ThemeColors.red,
+        color: c.error,
       ),
     );
   }
 
   Widget _buildForm(BuildContext context, AuthMetrics m) {
+    final c = context.colors;
+
     final inputStyle = TextStyle(
       fontFamily: 'Inter',
       fontSize: m.linkText + 1,
-      color: ThemeColors.vaultInk,
+      color: c.vaultAuthTitle,
     );
 
     return Form(
@@ -323,7 +346,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
             validator: Validators.email,
             style: inputStyle,
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             decoration: _fieldDecoration(
               m,
               hint: 'Email address',
@@ -344,7 +367,7 @@ class _LoginScreenState extends State<LoginScreen> {
               fieldName: 'Password',
             ),
             style: inputStyle,
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             decoration: _fieldDecoration(
               m,
               hint: 'Password',
@@ -356,7 +379,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   _obscurePassword
                       ? Icons.visibility_outlined
                       : Icons.visibility_off_outlined,
-                  color: ThemeColors.vaultInk,
+                  color: c.vaultAuthTitle,
                 ),
                 onPressed: () {
                   setState(() {
@@ -377,7 +400,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   fontFamily: 'Inter',
                   fontSize: m.linkText,
                   fontWeight: FontWeight.w500,
-                  color: ThemeColors.vaultPlumSoft,
+                  color: c.vaultAuthAccent,
                 ),
               ),
             ),
@@ -401,8 +424,8 @@ class _LoginScreenState extends State<LoginScreen> {
           /// OR DIVIDER
           Row(
             children: [
-              const Expanded(
-                child: Divider(color: ThemeColors.vaultLoginDivider),
+              Expanded(
+                child: Divider(color: c.vaultAuthDivider),
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: m.fieldGap),
@@ -411,12 +434,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(
                     fontFamily: 'Inter',
                     fontSize: m.footerText,
-                    color: ThemeColors.vaultBody,
+                    color: c.vaultAuthBody,
                   ),
                 ),
               ),
-              const Expanded(
-                child: Divider(color: ThemeColors.vaultLoginDivider),
+              Expanded(
+                child: Divider(color: c.vaultAuthDivider),
               ),
             ],
           ),
@@ -429,7 +452,7 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 TextSpan(
                   text: 'TheVaults',
-                  style: TextStyle(color: ThemeColors.vaultInk),
+                  style: TextStyle(color: c.vaultAuthTitleAccent),
                 ),
                 const TextSpan(text: '?'),
               ],
@@ -438,7 +461,7 @@ class _LoginScreenState extends State<LoginScreen> {
             style: TextStyle(
               fontFamily: 'Inter',
               fontSize: m.linkText,
-              color: ThemeColors.vaultBody,
+              color: c.vaultAuthBody,
             ),
           ),
 

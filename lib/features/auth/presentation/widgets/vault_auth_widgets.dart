@@ -2,29 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sizer/sizer.dart';
 
+import '../../../../core/constants/image_constants.dart';
 import '../../../../core/theme/app_theme_colors.dart';
 import '../../../../core/theme/theme_colors.dart';
 import '../../../../core/widgets/vault_brand.dart';
 import 'auth_metrics.dart';
 
-TextStyle vaultFieldTextStyle(AuthMetrics m, {bool isDark = false}) =>
+TextStyle vaultFieldTextStyle(AuthMetrics m, AppThemeColors c) =>
     TextStyle(
       fontFamily: 'Inter',
       fontSize: m.linkText + 1,
-      color: isDark ? ThemeColors.white : ThemeColors.vaultInk,
+      color: c.vaultAuthTitle,
     );
 
 InputDecoration vaultFieldDecoration(
-  AuthMetrics m, {
+  AuthMetrics m,
+  AppThemeColors c, {
   required String hint,
   IconData? icon,
   Widget? prefix,
   Widget? suffix,
-  bool isDark = false,
 }) {
-  final borderColor =
-      isDark ? ThemeColors.vaultDarkBorder : ThemeColors.vaultLoginFieldBorder;
-  final iconColor = isDark ? ThemeColors.vaultGoldLight : ThemeColors.vaultInk;
+  final borderColor = c.vaultAuthFieldBorder;
+  final iconColor = c.vaultAuthFieldIcon;
 
   OutlineInputBorder border(Color color, [double width = 1]) =>
       OutlineInputBorder(
@@ -38,11 +38,10 @@ InputDecoration vaultFieldDecoration(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
       fontSize: m.linkText + 1,
-      color: isDark ? ThemeColors.vaultDarkBody : ThemeColors.vaultBody,
+      color: c.vaultAuthBody,
     ),
     filled: true,
-    fillColor:
-        isDark ? ThemeColors.vaultDarkSurface : ThemeColors.vaultLoginFieldFill,
+    fillColor: c.vaultAuthFieldFill,
     contentPadding: EdgeInsets.symmetric(
       horizontal: m.pagePadH,
       vertical: m.buttonHeight * 0.22,
@@ -81,12 +80,12 @@ InputDecoration vaultFieldDecoration(
     border: border(borderColor),
     enabledBorder: border(borderColor),
     focusedBorder: border(ThemeColors.vaultGold, 1.5),
-    errorBorder: border(ThemeColors.red),
-    focusedErrorBorder: border(ThemeColors.red, 1.5),
+    errorBorder: border(c.error),
+    focusedErrorBorder: border(c.error, 1.5),
     errorStyle: TextStyle(
       fontFamily: 'Inter',
       fontSize: m.footerText,
-      color: ThemeColors.red,
+      color: c.error,
     ),
   );
 }
@@ -114,51 +113,117 @@ class VaultAuthScaffold extends StatelessWidget {
       ),
       child: ColoredBox(
         color: c.vaultAuthBackground,
-        child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final m = AuthMetrics.of(constraints);
-              return Column(
-                children: [
-                  if (onBack != null)
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: m.pagePadH * 0.4),
-                        child: IconButton(
-                          onPressed: onBack,
-                          tooltip: 'Back',
-                          icon: Icon(
-                            Icons.arrow_back_ios_new_rounded,
-                            size: 20,
-                            color: c.vaultAuthTitle,
-                          ),
-                        ),
-                      ),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final topW = (box.maxWidth * 0.48).clamp(150.0, 380.0);
+            final bottomW = (box.maxWidth * 0.66).clamp(220.0, 520.0);
+
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                if (c.isDark) ...[
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    width: topW,
+                    child: const VaultCornerArt(
+                      asset: AppImages.vaultLoginCornerTopDark,
+                      corner: Alignment.topRight,
                     ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      physics: const ClampingScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(
-                        m.pagePadH * 1.2,
-                        onBack != null ? 0 : m.pagePadV,
-                        m.pagePadH * 1.2,
-                        m.blockGap,
-                      ),
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 480),
-                          child: builder(context, m),
-                        ),
-                      ),
+                  ),
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    width: bottomW,
+                    child: const VaultCornerArt(
+                      asset: AppImages.vaultLoginCornerBottomDark,
+                      corner: Alignment.bottomLeft,
                     ),
                   ),
                 ],
-              );
-            },
-          ),
+                SafeArea(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final m = AuthMetrics.of(constraints);
+                      return Column(
+                        children: [
+                          if (onBack != null)
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: Padding(
+                                padding:
+                                    EdgeInsets.only(left: m.pagePadH * 0.4),
+                                child: IconButton(
+                                  onPressed: onBack,
+                                  tooltip: 'Back',
+                                  icon: Icon(
+                                    Icons.arrow_back_ios_new_rounded,
+                                    size: 20,
+                                    color: c.vaultAuthTitle,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              physics: const ClampingScrollPhysics(),
+                              padding: EdgeInsets.fromLTRB(
+                                m.pagePadH * 1.2,
+                                onBack != null ? 0 : m.pagePadV,
+                                m.pagePadH * 1.2,
+                                c.isDark
+                                    ? bottomW * 0.4
+                                    : m.blockGap,
+                              ),
+                              child: Center(
+                                child: ConstrainedBox(
+                                  constraints:
+                                      const BoxConstraints(maxWidth: 480),
+                                  child: builder(context, m),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
+    );
+  }
+}
+
+class VaultAccentTitle extends StatelessWidget {
+  const VaultAccentTitle(this.text, {super.key, required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final split = text.lastIndexOf(' ');
+
+    if (split < 0) {
+      return Text(text, textAlign: TextAlign.center, style: style);
+    }
+
+    return Text.rich(
+      TextSpan(
+        text: text.substring(0, split + 1),
+        children: [
+          TextSpan(
+            text: text.substring(split + 1),
+            style: TextStyle(color: context.colors.vaultAuthTitleAccent),
+          ),
+        ],
+      ),
+      textAlign: TextAlign.center,
+      style: style,
     );
   }
 }
@@ -186,9 +251,8 @@ class VaultAuthHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
 
-    final titleText = Text(
+    final titleText = VaultAccentTitle(
       title,
-      textAlign: TextAlign.center,
       style: TextStyle(
         fontFamily: kVaultSerif,
         fontSize: m.heroTitle * 1.05,
@@ -226,7 +290,10 @@ class VaultAuthHeader extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        VaultWordmark(fontSize: m.brandTitle * 1.05),
+        VaultWordmark(
+          fontSize: m.brandTitle * 1.05,
+          tailColor: c.isDark ? c.vaultAuthTitle : null,
+        ),
         SizedBox(height: m.blockGap),
         if (illustration != null && illustrationAboveTitle) ...[
           illustration!,
@@ -301,9 +368,15 @@ class VaultFooterLink extends StatelessWidget {
 }
 
 class VaultCornerArt extends StatelessWidget {
-  const VaultCornerArt({super.key, required this.asset, required this.corner});
+  const VaultCornerArt({
+    super.key,
+    required this.asset,
+    required this.corner,
+    this.darkAsset,
+  });
 
   final String asset;
+  final String? darkAsset;
   final Alignment corner;
 
   static Shader _fade(Rect bounds, Alignment from, Alignment to, double keep) {
@@ -332,7 +405,7 @@ class VaultCornerArt extends StatelessWidget {
           blendMode: BlendMode.dstIn,
           shaderCallback: (b) => _fade(b, vFrom, Alignment(0, -corner.y), 0.72),
           child: Image.asset(
-            asset,
+            context.colors.isDark ? (darkAsset ?? asset) : asset,
             fit: BoxFit.fitWidth,
             errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
@@ -360,16 +433,18 @@ class VaultGradientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final radius = BorderRadius.circular(12.sp);
 
     return Container(
       height: height,
       decoration: BoxDecoration(
-        gradient: ThemeColors.vaultLoginButton,
+        gradient: c.vaultAuthButton,
         borderRadius: radius,
+        border: Border.all(color: c.vaultAuthButtonBorder),
         boxShadow: [
           BoxShadow(
-            color: ThemeColors.vaultPlumDeep.withValues(alpha: 0.18),
+            color: c.vaultAuthShadow.withValues(alpha: c.isDark ? 0.4 : 0.18),
             blurRadius: 14,
             offset: const Offset(0, 8),
           ),
@@ -435,6 +510,7 @@ class VaultOutlineGoldButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final radius = BorderRadius.circular(12.sp);
 
     return Material(
@@ -447,7 +523,7 @@ class VaultOutlineGoldButton extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: radius,
-            border: Border.all(color: ThemeColors.vaultLoginFieldBorder),
+            border: Border.all(color: c.vaultAuthFieldBorder),
           ),
           child: Text(
             label,
@@ -457,7 +533,7 @@ class VaultOutlineGoldButton extends StatelessWidget {
               fontFamily: 'Inter',
               fontSize: fontSize,
               fontWeight: FontWeight.w600,
-              color: ThemeColors.vaultGoldDeep,
+              color: c.vaultAuthGoldText,
             ),
           ),
         ),

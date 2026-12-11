@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_theme_colors.dart';
 import '../../../../core/theme/theme_colors.dart';
 import '../../../../core/widgets/vault_brand.dart';
 import '../../data/model/on_boarding_feature.dart';
@@ -35,7 +36,9 @@ class VaultOnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone = VaultOnboardingTone(content.darkPage);
+    final tone = VaultOnboardingTone(
+      content.darkPage || context.colors.isDark,
+    );
 
     final hPad = metrics.isRow ? metrics.hPad : 0.0;
     final bottom =
@@ -122,7 +125,7 @@ class VaultOnboardingPage extends StatelessWidget {
   Widget _artworkArea(VaultOnboardingTone tone) {
     if (metrics.isRow) {
       return VaultArtwork(
-        asset: content.image,
+        asset: content.imageFor(tone.dark),
         fallbackIcon: content.fallbackIcon,
         alignment: Alignment.bottomCenter,
       );
@@ -140,7 +143,7 @@ class VaultOnboardingPage extends StatelessWidget {
               height: h,
               child: _FadeBottom(
                 child: VaultArtwork(
-                  asset: content.image,
+                  asset: content.imageFor(tone.dark),
                   fallbackIcon: content.fallbackIcon,
                   fit: BoxFit.contain,
                   alignment: Alignment.bottomCenter,
@@ -186,7 +189,7 @@ class VaultOnboardingPage extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: metrics.hPad * 1.5),
               child: VaultArtwork(
-                asset: content.image,
+                asset: content.imageFor(tone.dark),
                 fallbackIcon: content.fallbackIcon,
                 fit: BoxFit.contain,
               ),

@@ -11,6 +11,10 @@ class AppImages {
   static const String vaultLoginCornerTop = '$base/vault_login_corner_top.png';
   static const String vaultLoginCornerBottom =
       '$base/vault_login_corner_bottom.png';
+  static const String vaultLoginCornerTopDark =
+      '$base/vault_login_corner_top_dark.png';
+  static const String vaultLoginCornerBottomDark =
+      '$base/vault_login_corner_bottom_dark.png';
   static const String vaultPadlock = '$base/vault_padlock.png';
   static const String vaultOtpVerify = '$base/vault_otp_verify.png';
   static const String vaultForgotPassword =

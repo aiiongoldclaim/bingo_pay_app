@@ -101,19 +101,21 @@ class _KycScreenState extends State<KycScreen> {
                         InkWell(
                           onTap: _pickDate,
                           child: InputDecorator(
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               label: Text.rich(
                                 TextSpan(
                                   text: 'Date of Birth',
                                   children: [
                                     TextSpan(
                                       text: ' *',
-                                      style: TextStyle(color: Colors.red),
+                                      style: TextStyle(
+                                        color: Theme.of(context).colorScheme.error,
+                                      ),
                                     ),
                                   ],
                                 ),
                               ),
-                              suffixIcon: Icon(Icons.calendar_today_outlined),
+                              suffixIcon: const Icon(Icons.calendar_today_outlined),
                             ),
                             child: Text(
                               _selectedDate == null

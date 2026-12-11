@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
 import '../../../../core/constants/image_constants.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/theme/app_theme_colors.dart';
 import '../../../../core/theme/theme_colors.dart';
 import '../../../../core/utils/responsive_utils.dart';
 import '../../../../core/widgets/app_snackbar.dart';
@@ -119,9 +120,10 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     ResponsiveUtils.setDeviceType(context);
+    final c = context.colors;
 
     return Scaffold(
-      backgroundColor: ThemeColors.vaultLoginCream,
+      backgroundColor: c.vaultLoginBackground,
       resizeToAvoidBottomInset: true,
       body: Stack(
         children: [
@@ -155,9 +157,12 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
               }
             },
             child: AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.dark.copyWith(
+              value: (c.isDark
+                      ? SystemUiOverlayStyle.light
+                      : SystemUiOverlayStyle.dark)
+                  .copyWith(
                 statusBarColor: Colors.transparent,
-                systemNavigationBarColor: ThemeColors.vaultLoginCream,
+                systemNavigationBarColor: c.vaultLoginBackground,
               ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -175,6 +180,7 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
                         width: topW,
                         child: const VaultCornerArt(
                           asset: AppImages.vaultLoginCornerTop,
+                          darkAsset: AppImages.vaultLoginCornerTopDark,
                           corner: Alignment.topRight,
                         ),
                       ),
@@ -184,6 +190,7 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
                         width: bottomW,
                         child: const VaultCornerArt(
                           asset: AppImages.vaultLoginCornerBottom,
+                          darkAsset: AppImages.vaultLoginCornerBottomDark,
                           corner: Alignment.bottomLeft,
                         ),
                       ),
@@ -215,10 +222,10 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
                             child: IconButton(
                               onPressed: () => context.pop(),
                               tooltip: 'Back',
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.arrow_back_ios_new_rounded,
                                 size: 20,
-                                color: ThemeColors.vaultInk,
+                                color: c.vaultAuthTitle,
                               ),
                             ),
                           ),
@@ -239,10 +246,10 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      color: ThemeColors.white,
+                      color: c.vaultAuthSurface,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: ThemeColors.vaultLoginFieldBorder,
+                        color: c.vaultAuthFieldBorder,
                       ),
                     ),
                     child: Column(
@@ -258,12 +265,12 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        const Text(
+                        Text(
                           'Sending OTP...',
                           style: TextStyle(
                             fontFamily: 'Inter',
                             fontSize: 16,
-                            color: ThemeColors.vaultInk,
+                            color: c.vaultAuthTitle,
                           ),
                         ),
                       ],
@@ -278,6 +285,8 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
   }
 
   Widget _buildContent(AuthMetrics m) {
+    final c = context.colors;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -287,7 +296,8 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
           fontSize: m.brandTitle * 1.3,
           showDiamond: false,
           tagline: 'TIMELESS LUXURY FOR YOU',
-          taglineColor: ThemeColors.vaultInk,
+          taglineColor: c.vaultAuthTitle,
+          tailColor: c.isDark ? c.vaultAuthTitle : null,
         ),
         SizedBox(height: m.blockGap * 1.2),
         const Center(
@@ -297,14 +307,13 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
           ),
         ),
         SizedBox(height: m.fieldGap * 0.6),
-        Text(
+        VaultAccentTitle(
           'Verify Your Email',
-          textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: kVaultSerif,
             fontSize: m.heroTitle * 1.1,
             fontWeight: FontWeight.w600,
-            color: ThemeColors.vaultInk,
+            color: c.vaultAuthTitle,
           ),
         ),
         SizedBox(height: m.fieldGap * 0.4),
@@ -314,7 +323,7 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
           style: TextStyle(
             fontFamily: 'Inter',
             fontSize: m.linkText,
-            color: ThemeColors.vaultBody,
+            color: c.vaultAuthBody,
           ),
         ),
         SizedBox(height: m.fieldGap * 0.2),
@@ -326,7 +335,7 @@ class _SsoOtpVerificationScreenState extends State<SsoOtpVerificationScreen> {
             fontFamily: 'Inter',
             fontSize: m.linkText,
             fontWeight: FontWeight.w700,
-            color: ThemeColors.vaultPlumSoft,
+            color: c.vaultAuthAccent,
           ),
         ),
         SizedBox(height: m.blockGap * 1.2),
@@ -376,6 +385,8 @@ class _OtpInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return LayoutBuilder(
       builder: (context, c) {
         final gap = m.fieldGap * 0.5;
@@ -396,7 +407,7 @@ class _OtpInput extends StatelessWidget {
               fontFamily: 'Inter',
               fontSize: w * 0.44,
               fontWeight: FontWeight.w700,
-              color: ThemeColors.vaultInk,
+              color: colors.vaultAuthTitle,
             ),
             decoration: BoxDecoration(
               color: fill,
@@ -417,20 +428,20 @@ class _OtpInput extends StatelessWidget {
             cursor: Container(
               width: 1.5,
               height: h * 0.4,
-              color: ThemeColors.vaultPlumSoft,
+              color: colors.vaultAuthAccent,
             ),
             separatorBuilder: (_) => SizedBox(width: gap),
             defaultPinTheme: themed(
-              fill: ThemeColors.vaultLoginFieldFill,
-              border: ThemeColors.vaultLoginFieldBorder,
+              fill: colors.vaultAuthFieldFill,
+              border: colors.vaultAuthFieldBorder,
             ),
             focusedPinTheme: themed(
-              fill: ThemeColors.white,
+              fill: colors.vaultAuthSurface,
               border: ThemeColors.vaultGold,
               bw: 1.5,
             ),
             submittedPinTheme: themed(
-              fill: ThemeColors.white,
+              fill: colors.vaultAuthSurface,
               border: ThemeColors.vaultGold,
             ),
           ),
@@ -455,6 +466,7 @@ class _ResendRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final canResend = secondsLeft == 0 && !isResending;
     final minutes = (secondsLeft ~/ 60).toString().padLeft(2, '0');
     final seconds = (secondsLeft % 60).toString().padLeft(2, '0');
@@ -462,11 +474,11 @@ class _ResendRow extends StatelessWidget {
     final mutedStyle = TextStyle(
       fontFamily: 'Inter',
       fontSize: metrics.linkText,
-      color: ThemeColors.vaultBody,
+      color: c.vaultAuthBody,
     );
     final actionStyle = mutedStyle.copyWith(
       fontWeight: FontWeight.w700,
-      color: ThemeColors.vaultPlumSoft,
+      color: c.vaultAuthAccent,
     );
 
     return Center(
@@ -504,7 +516,7 @@ class _ResendRow extends StatelessWidget {
                   'Resend OTP',
                   style: canResend
                       ? actionStyle
-                      : actionStyle.copyWith(color: ThemeColors.vaultBody),
+                      : actionStyle.copyWith(color: c.vaultAuthBody),
                 ),
               ),
             ),
@@ -514,7 +526,7 @@ class _ResendRow extends StatelessWidget {
               ' ($minutes:$seconds)',
               style: mutedStyle.copyWith(
                 fontWeight: FontWeight.w600,
-                color: ThemeColors.vaultGoldDeep,
+                color: c.vaultAuthGoldText,
               ),
             ),
         ],

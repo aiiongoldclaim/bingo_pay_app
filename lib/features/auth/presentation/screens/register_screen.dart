@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_theme_colors.dart';
-import '../../../../core/theme/theme_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_interaction_blocker.dart';
 import '../../../../core/widgets/app_snackbar.dart';
@@ -281,7 +280,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final colors = context.colors;
     final c = context.colors;
     final gap = m.fieldGap * 0.8;
-    final fieldStyle = vaultFieldTextStyle(m, isDark: c.isDark);
+    final fieldStyle = vaultFieldTextStyle(m, c);
 
     return Form(
       key: _formKey,
@@ -299,13 +298,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
             onFieldSubmitted: (_) {
               _emailFocus.requestFocus();
             },
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             style: fieldStyle,
             decoration: vaultFieldDecoration(
               m,
+              c,
               hint: 'Full Name',
               icon: Icons.person_outline_rounded,
-              isDark: c.isDark,
             ),
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z\s]")),
@@ -328,13 +327,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9@.\-]')),
             ],
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             style: fieldStyle,
             decoration: vaultFieldDecoration(
               m,
+              c,
               hint: 'Email address',
               icon: Icons.mail_outline_rounded,
-              isDark: c.isDark,
               suffix: _checkingEmail
                   ? Padding(
                       padding: const EdgeInsets.all(10),
@@ -416,12 +415,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 _selectedCountry?.maxLength ?? 10,
               ),
             ],
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             style: fieldStyle,
             decoration: vaultFieldDecoration(
               m,
+              c,
               hint: 'Phone Number',
-              isDark: c.isDark,
               prefix: _CountryPrefix(
                 m: m,
                 flag: _getFlagEmoji(_selectedCountry?.code ?? 'IN'),
@@ -446,13 +445,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
             validator: Validators.password,
             onChanged: (_) => setState(() {}),
             inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             style: fieldStyle,
             decoration: vaultFieldDecoration(
               m,
+              c,
               hint: 'Password',
               icon: Icons.lock_outline_rounded,
-              isDark: c.isDark,
               suffix: IconButton(
                 icon: Icon(
                   _obscurePassword
@@ -489,13 +488,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
             inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
             validator: (v) =>
                 Validators.confirmPassword(v, _passwordController.text),
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             style: fieldStyle,
             decoration: vaultFieldDecoration(
               m,
+              c,
               hint: 'Confirm Password',
               icon: Icons.lock_reset_rounded,
-              isDark: c.isDark,
               suffix: IconButton(
                 icon: Icon(
                   _obscureConfirm
@@ -589,7 +588,7 @@ class _CountryPrefix extends StatelessWidget {
             Icon(
               Icons.phone_iphone_rounded,
               size: 22,
-              color: c.isDark ? ThemeColors.vaultGoldLight : ThemeColors.vaultInk,
+              color: c.vaultAuthFieldIcon,
             ),
             const SizedBox(width: 8),
             Text(flag, style: TextStyle(fontSize: m.linkText + 2)),

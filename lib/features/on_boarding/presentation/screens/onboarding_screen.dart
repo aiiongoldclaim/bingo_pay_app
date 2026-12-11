@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
+import '../../../../core/theme/app_theme_colors.dart';
 import '../../../../core/widgets/vault_brand.dart';
 import '../../data/model/on_boarding_feature.dart';
 import '../cubit/onboarding_cubit.dart';
@@ -39,10 +40,6 @@ class _OnboardingViewState extends State<_OnboardingView> {
   static const _animationDuration = Duration(milliseconds: 300);
   static const _animationCurve = Curves.easeOutCubic;
 
-  // Guards against a fast double/triple tap racing ahead of the in-flight
-  // PageView animation — without this, the cubit's page counter can reach
-  // the last page (and call onFinish) before the PageView has visually
-  // caught up to the first tap.
   bool _isAnimating = false;
 
   @override
@@ -89,10 +86,12 @@ class _OnboardingViewState extends State<_OnboardingView> {
     return BlocBuilder<OnboardingCubit, OnboardingState>(
       builder: (context, state) {
         final page = OnBoardingContent.contents[state.currentPage];
-        final tone = VaultOnboardingTone(page.darkPage);
+        final tone = VaultOnboardingTone(
+          page.darkPage || context.colors.isDark,
+        );
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: (page.darkPage
+          value: (tone.dark
                   ? SystemUiOverlayStyle.light
                   : SystemUiOverlayStyle.dark)
               .copyWith(statusBarColor: Colors.transparent),
@@ -175,7 +174,7 @@ class _OnboardingViewState extends State<_OnboardingView> {
                                 child: VaultPillButton(
                                   label: page.cta,
                                   height: buttonHeight,
-                                  style: !page.darkPage
+                                  style: !tone.dark
                                       ? VaultPillStyle.plum
                                       : state.isLastPage
                                       ? VaultPillStyle.gold

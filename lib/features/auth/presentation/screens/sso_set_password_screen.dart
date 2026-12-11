@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/image_constants.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/theme/app_theme_colors.dart';
 import '../../../../core/theme/theme_colors.dart';
 import '../../../../core/utils/responsive_utils.dart';
 import '../../../../core/utils/validators.dart';
@@ -93,6 +94,7 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     ResponsiveUtils.setDeviceType(context);
+    final c = context.colors;
 
     return PopScope(
       canPop: false,
@@ -101,7 +103,7 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
         _confirmAbandon();
       },
       child: Scaffold(
-        backgroundColor: ThemeColors.vaultLoginCream,
+        backgroundColor: c.vaultLoginBackground,
         body: BlocListener<AuthBloc, AuthState>(
           listener: (context, state) {
             if (state is! AuthLoading) {
@@ -114,9 +116,12 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
             }
           },
           child: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.dark.copyWith(
+            value: (c.isDark
+                    ? SystemUiOverlayStyle.light
+                    : SystemUiOverlayStyle.dark)
+                .copyWith(
               statusBarColor: Colors.transparent,
-              systemNavigationBarColor: ThemeColors.vaultLoginCream,
+              systemNavigationBarColor: c.vaultLoginBackground,
             ),
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -134,6 +139,7 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
                       width: topW,
                       child: const VaultCornerArt(
                         asset: AppImages.vaultLoginCornerTop,
+                        darkAsset: AppImages.vaultLoginCornerTopDark,
                         corner: Alignment.topRight,
                       ),
                     ),
@@ -143,6 +149,7 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
                       width: bottomW,
                       child: const VaultCornerArt(
                         asset: AppImages.vaultLoginCornerBottom,
+                        darkAsset: AppImages.vaultLoginCornerBottomDark,
                         corner: Alignment.bottomLeft,
                       ),
                     ),
@@ -168,7 +175,8 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
                                   fontSize: m.brandTitle * 1.3,
                                   showDiamond: false,
                                   tagline: 'TIMELESS LUXURY FOR YOU',
-                                  taglineColor: ThemeColors.vaultInk,
+                                  taglineColor: c.vaultAuthTitle,
+                                  tailColor: c.isDark ? c.vaultAuthTitle : null,
                                 ),
                                 SizedBox(height: m.blockGap * 1.4),
                                 _buildHeadline(m),
@@ -191,6 +199,8 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
   }
 
   Widget _buildHeadline(AuthMetrics m) {
+    final c = context.colors;
+
     return Column(
       children: [
         Image.asset(
@@ -200,15 +210,14 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
           errorBuilder: (_, _, _) => const SizedBox.shrink(),
         ),
         SizedBox(height: m.fieldGap * 0.6),
-        Text(
+        VaultAccentTitle(
           'Set Your Password',
-          textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: kVaultSerif,
             fontSize: m.heroTitle * 1.05,
             fontWeight: FontWeight.w600,
             height: 1.1,
-            color: ThemeColors.vaultInk,
+            color: c.vaultAuthTitle,
           ),
         ),
         SizedBox(height: m.fieldGap * 0.4),
@@ -221,7 +230,7 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
             fontFamily: 'Inter',
             fontSize: m.linkText,
             height: 1.45,
-            color: ThemeColors.vaultBody,
+            color: c.vaultAuthBody,
           ),
         ),
       ],
@@ -229,7 +238,8 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
   }
 
   Widget _buildForm(AuthMetrics m) {
-    final fieldStyle = vaultFieldTextStyle(m);
+    final c = context.colors;
+    final fieldStyle = vaultFieldTextStyle(m, c);
 
     return Form(
       key: _formKey,
@@ -244,10 +254,11 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
             obscureText: _obscurePassword,
             validator: Validators.password,
             onChanged: (_) => setState(() {}),
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             style: fieldStyle,
             decoration: vaultFieldDecoration(
               m,
+              c,
               hint: 'New Password',
               icon: Icons.lock_outline_rounded,
               suffix: IconButton(
@@ -274,10 +285,11 @@ class _SsoSetPasswordScreenState extends State<SsoSetPasswordScreen> {
             obscureText: _obscureConfirm,
             validator: (v) =>
                 Validators.confirmPassword(v, _passwordController.text),
-            cursorColor: ThemeColors.vaultPlumSoft,
+            cursorColor: c.vaultAuthAccent,
             style: fieldStyle,
             decoration: vaultFieldDecoration(
               m,
+              c,
               hint: 'Confirm Password',
               icon: Icons.lock_outline_rounded,
               suffix: IconButton(
@@ -319,6 +331,8 @@ class _InitialPasswordWarningDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
+
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
@@ -328,12 +342,12 @@ class _InitialPasswordWarningDialog extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
             decoration: BoxDecoration(
-              color: ThemeColors.vaultLoginCream,
+              color: c.vaultLoginBackground,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: ThemeColors.vaultLoginFieldBorder),
+              border: Border.all(color: c.vaultAuthFieldBorder),
               boxShadow: [
                 BoxShadow(
-                  color: ThemeColors.vaultPlumDeep.withValues(alpha: 0.25),
+                  color: c.vaultAuthShadow.withValues(alpha: c.isDark ? 0.5 : 0.25),
                   blurRadius: 30,
                   offset: const Offset(0, 16),
                 ),
@@ -347,15 +361,14 @@ class _InitialPasswordWarningDialog extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 // ---- Title ----
-                const Text(
+                VaultAccentTitle(
                   'Set Your Password Now',
-                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: kVaultSerif,
                     fontSize: 24,
                     fontWeight: FontWeight.w600,
                     height: 1.2,
-                    color: ThemeColors.vaultInk,
+                    color: c.vaultAuthTitle,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -363,14 +376,14 @@ class _InitialPasswordWarningDialog extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 // ---- Body ----
-                const Text(
+                Text(
                   'Your account has been verified via email, but you need to set a password to complete setup. This password will be required to sign in and access your account.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Inter',
                     fontSize: 14,
                     height: 1.5,
-                    color: ThemeColors.vaultBody,
+                    color: c.vaultAuthBody,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -379,21 +392,21 @@ class _InitialPasswordWarningDialog extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: ThemeColors.red.withValues(alpha: 0.06),
+                    color: c.error.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: ThemeColors.red.withValues(alpha: 0.2),
+                      color: c.error.withValues(alpha: 0.2),
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Icon(
                         Icons.warning_rounded,
                         size: 18,
-                        color: ThemeColors.red,
+                        color: c.error,
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           'If you skip this step, you won\'t be able to sign in or access your account until you complete this process again.',
@@ -401,7 +414,7 @@ class _InitialPasswordWarningDialog extends StatelessWidget {
                             fontFamily: 'Inter',
                             fontSize: 12,
                             height: 1.4,
-                            color: ThemeColors.red,
+                            color: c.error,
                           ),
                         ),
                       ),

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/image_constants.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/theme/app_theme_colors.dart';
 import '../../../../core/theme/theme_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_interaction_blocker.dart';
@@ -62,8 +63,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
+
     return Scaffold(
-      backgroundColor: ThemeColors.vaultLoginCream,
+      backgroundColor: c.vaultLoginBackground,
       resizeToAvoidBottomInset: false,
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
@@ -83,9 +86,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           return AppInteractionBlocker(
             isBlocking: state is AuthLoading,
             child: AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.dark.copyWith(
+              value: (c.isDark
+                      ? SystemUiOverlayStyle.light
+                      : SystemUiOverlayStyle.dark)
+                  .copyWith(
                 statusBarColor: Colors.transparent,
-                systemNavigationBarColor: ThemeColors.vaultLoginCream,
+                systemNavigationBarColor: c.vaultLoginBackground,
               ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -104,6 +110,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         width: topW,
                         child: const VaultCornerArt(
                           asset: AppImages.vaultLoginCornerTop,
+                          darkAsset: AppImages.vaultLoginCornerTopDark,
                           corner: Alignment.topRight,
                         ),
                       ),
@@ -113,6 +120,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         width: bottomW,
                         child: const VaultCornerArt(
                           asset: AppImages.vaultLoginCornerBottom,
+                          darkAsset: AppImages.vaultLoginCornerBottomDark,
                           corner: Alignment.bottomLeft,
                         ),
                       ),
@@ -171,14 +179,19 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildHeader(BuildContext context, AuthMetrics m) {
+    final c = context.colors;
+
     return VaultWordmark(
       fontSize: m.brandTitle * 1.3,
       tagline: 'TIMELESS LUXURY FOR YOU',
-      taglineColor: ThemeColors.vaultInk,
+      taglineColor: c.vaultAuthTitle,
+      tailColor: c.isDark ? c.vaultAuthTitle : null,
     );
   }
 
   Widget _buildCard(BuildContext context, AuthMetrics m) {
+    final c = context.colors;
+
     final radius = BorderRadius.circular(m.buttonRadius * 1.6);
 
     return Container(
@@ -189,12 +202,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         m.blockGap * 1.1,
       ),
       decoration: BoxDecoration(
-        color: ThemeColors.white,
+        color: c.vaultAuthSurface,
         borderRadius: radius,
-        border: Border.all(color: ThemeColors.vaultLoginFieldBorder),
+        border: Border.all(color: c.vaultAuthFieldBorder),
         boxShadow: [
           BoxShadow(
-            color: ThemeColors.vaultPlumDeep.withValues(alpha: 0.08),
+            color: c.vaultAuthShadow.withValues(alpha: c.isDark ? 0.3 : 0.08),
             blurRadius: 24,
             offset: const Offset(0, 12),
           ),
@@ -212,14 +225,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
           ),
           SizedBox(height: m.fieldGap * 0.6),
-          Text(
+          VaultAccentTitle(
             'Forgot Password?',
-            textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: kVaultSerif,
               fontSize: m.heroTitle,
               fontWeight: FontWeight.w600,
-              color: ThemeColors.vaultInk,
+              color: c.vaultAuthTitle,
             ),
           ),
           SizedBox(height: m.fieldGap * 0.5),
@@ -238,7 +250,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               fontFamily: 'Inter',
               fontSize: m.linkText,
               height: 1.5,
-              color: ThemeColors.vaultBody,
+              color: c.vaultAuthBody,
             ),
           ),
           SizedBox(height: m.blockGap),
@@ -249,6 +261,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildForm(BuildContext context, AuthMetrics m) {
+    final c = context.colors;
+
     return Form(
       key: _formKey,
       autovalidateMode: AutovalidateMode.onUserInteractionIfError,
@@ -268,10 +282,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9@.\-]')),
             ],
             validator: Validators.email,
-            cursorColor: ThemeColors.vaultPlumSoft,
-            style: vaultFieldTextStyle(m),
+            cursorColor: c.vaultAuthAccent,
+            style: vaultFieldTextStyle(m, c),
             decoration: vaultFieldDecoration(
               m,
+              c,
               hint: 'Email address',
               icon: Icons.mail_outline_rounded,
             ),
@@ -295,6 +310,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildFooter(BuildContext context, AuthMetrics m) {
+    final c = context.colors;
+
     Widget goldLine(Alignment from) => Expanded(
           child: Container(
             height: 1,
@@ -330,7 +347,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       fontFamily: 'Inter',
                       fontSize: m.footerText,
                       letterSpacing: 1.2,
-                      color: ThemeColors.vaultGoldDeep,
+                      color: c.vaultAuthGoldText,
                     ),
                   ),
                   SizedBox(width: m.fieldGap * 0.4),
@@ -350,7 +367,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           style: TextStyle(
             fontFamily: 'Inter',
             fontSize: m.linkText,
-            color: ThemeColors.vaultBody,
+            color: c.vaultAuthBody,
           ),
         ),
 

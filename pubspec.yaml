@@ -89,6 +89,7 @@ dev_dependencies:
   json_serializable: ^6.9.5
   bloc_test: ^9.1.7
   mocktail: ^1.0.4
+  flutter_launcher_icons: ^0.14.4
 
 
 flutter:

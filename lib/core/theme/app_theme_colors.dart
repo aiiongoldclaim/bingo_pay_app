@@ -89,6 +89,17 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   final Color vaultAuthBorder;
   final Color vaultAuthLink;
   final Color vaultAuthIcon;
+  final Color vaultLoginBackground;
+  final Color vaultAuthFieldFill;
+  final Color vaultAuthFieldBorder;
+  final Color vaultAuthFieldIcon;
+  final Color vaultAuthDivider;
+  final Color vaultAuthAccent;
+  final Color vaultAuthGoldText;
+  final Color vaultAuthShadow;
+  final LinearGradient vaultAuthButton;
+  final Color vaultAuthButtonBorder;
+  final Color vaultAuthTitleAccent;
 
   final bool isDark;
 
@@ -148,6 +159,17 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     required this.vaultAuthBorder,
     required this.vaultAuthLink,
     required this.vaultAuthIcon,
+    required this.vaultLoginBackground,
+    required this.vaultAuthFieldFill,
+    required this.vaultAuthFieldBorder,
+    required this.vaultAuthFieldIcon,
+    required this.vaultAuthDivider,
+    required this.vaultAuthAccent,
+    required this.vaultAuthGoldText,
+    required this.vaultAuthShadow,
+    required this.vaultAuthButton,
+    required this.vaultAuthButtonBorder,
+    required this.vaultAuthTitleAccent,
     required this.isDark,
   });
 
@@ -230,6 +252,17 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     vaultAuthBorder: ThemeColors.vaultFieldBorder,
     vaultAuthLink: ThemeColors.vaultPlum,
     vaultAuthIcon: ThemeColors.vaultPlum,
+    vaultLoginBackground: ThemeColors.vaultLoginCream,
+    vaultAuthFieldFill: ThemeColors.vaultLoginFieldFill,
+    vaultAuthFieldBorder: ThemeColors.vaultLoginFieldBorder,
+    vaultAuthFieldIcon: ThemeColors.vaultInk,
+    vaultAuthDivider: ThemeColors.vaultLoginDivider,
+    vaultAuthAccent: ThemeColors.vaultPlumSoft,
+    vaultAuthGoldText: ThemeColors.vaultGoldDeep,
+    vaultAuthShadow: ThemeColors.vaultPlumDeep,
+    vaultAuthButton: ThemeColors.vaultLoginButton,
+    vaultAuthButtonBorder: Color(0x00000000),
+    vaultAuthTitleAccent: ThemeColors.vaultInk,
 
     isDark: false,
   );
@@ -315,13 +348,24 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     onboardingNextGradient: ThemeColors.bottomSection,
     onboardingNextText: ThemeColors.white,
 
-    vaultAuthBackground: ThemeColors.vaultPlumNight,
-    vaultAuthSurface: ThemeColors.vaultDarkSurface,
+    vaultAuthBackground: ThemeColors.vaultLoginNight,
+    vaultAuthSurface: ThemeColors.vaultLoginFieldFillDark,
     vaultAuthTitle: ThemeColors.white,
     vaultAuthBody: ThemeColors.vaultDarkBody,
-    vaultAuthBorder: ThemeColors.vaultDarkBorder,
+    vaultAuthBorder: ThemeColors.vaultLoginFieldBorderDark,
     vaultAuthLink: ThemeColors.vaultGoldLight,
     vaultAuthIcon: ThemeColors.vaultGoldLight,
+    vaultLoginBackground: ThemeColors.vaultLoginNight,
+    vaultAuthFieldFill: ThemeColors.vaultLoginFieldFillDark,
+    vaultAuthFieldBorder: ThemeColors.vaultLoginFieldBorderDark,
+    vaultAuthFieldIcon: ThemeColors.vaultGoldLight,
+    vaultAuthDivider: ThemeColors.vaultLoginDividerDark,
+    vaultAuthAccent: ThemeColors.vaultGoldLight,
+    vaultAuthGoldText: ThemeColors.vaultGoldLight,
+    vaultAuthShadow: ThemeColors.black,
+    vaultAuthButton: ThemeColors.vaultLoginButtonDark,
+    vaultAuthButtonBorder: ThemeColors.vaultLoginButtonBorderDark,
+    vaultAuthTitleAccent: ThemeColors.vaultGold,
 
     isDark: true,
   );
@@ -386,6 +430,17 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     Color? vaultAuthBorder,
     Color? vaultAuthLink,
     Color? vaultAuthIcon,
+    Color? vaultLoginBackground,
+    Color? vaultAuthFieldFill,
+    Color? vaultAuthFieldBorder,
+    Color? vaultAuthFieldIcon,
+    Color? vaultAuthDivider,
+    Color? vaultAuthAccent,
+    Color? vaultAuthGoldText,
+    Color? vaultAuthShadow,
+    LinearGradient? vaultAuthButton,
+    Color? vaultAuthButtonBorder,
+    Color? vaultAuthTitleAccent,
     bool? isDark,
   }) {
     return AppThemeColors(
@@ -447,6 +502,18 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
       vaultAuthBorder: vaultAuthBorder ?? this.vaultAuthBorder,
       vaultAuthLink: vaultAuthLink ?? this.vaultAuthLink,
       vaultAuthIcon: vaultAuthIcon ?? this.vaultAuthIcon,
+      vaultLoginBackground: vaultLoginBackground ?? this.vaultLoginBackground,
+      vaultAuthFieldFill: vaultAuthFieldFill ?? this.vaultAuthFieldFill,
+      vaultAuthFieldBorder: vaultAuthFieldBorder ?? this.vaultAuthFieldBorder,
+      vaultAuthFieldIcon: vaultAuthFieldIcon ?? this.vaultAuthFieldIcon,
+      vaultAuthDivider: vaultAuthDivider ?? this.vaultAuthDivider,
+      vaultAuthAccent: vaultAuthAccent ?? this.vaultAuthAccent,
+      vaultAuthGoldText: vaultAuthGoldText ?? this.vaultAuthGoldText,
+      vaultAuthShadow: vaultAuthShadow ?? this.vaultAuthShadow,
+      vaultAuthButton: vaultAuthButton ?? this.vaultAuthButton,
+      vaultAuthButtonBorder:
+      vaultAuthButtonBorder ?? this.vaultAuthButtonBorder,
+      vaultAuthTitleAccent: vaultAuthTitleAccent ?? this.vaultAuthTitleAccent,
       isDark: isDark ?? this.isDark,
     );
   }
@@ -546,6 +613,25 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
       vaultAuthBorder: Color.lerp(vaultAuthBorder, other.vaultAuthBorder, t)!,
       vaultAuthLink: Color.lerp(vaultAuthLink, other.vaultAuthLink, t)!,
       vaultAuthIcon: Color.lerp(vaultAuthIcon, other.vaultAuthIcon, t)!,
+      vaultLoginBackground:
+      Color.lerp(vaultLoginBackground, other.vaultLoginBackground, t)!,
+      vaultAuthFieldFill:
+      Color.lerp(vaultAuthFieldFill, other.vaultAuthFieldFill, t)!,
+      vaultAuthFieldBorder:
+      Color.lerp(vaultAuthFieldBorder, other.vaultAuthFieldBorder, t)!,
+      vaultAuthFieldIcon:
+      Color.lerp(vaultAuthFieldIcon, other.vaultAuthFieldIcon, t)!,
+      vaultAuthDivider: Color.lerp(vaultAuthDivider, other.vaultAuthDivider, t)!,
+      vaultAuthAccent: Color.lerp(vaultAuthAccent, other.vaultAuthAccent, t)!,
+      vaultAuthGoldText:
+      Color.lerp(vaultAuthGoldText, other.vaultAuthGoldText, t)!,
+      vaultAuthShadow: Color.lerp(vaultAuthShadow, other.vaultAuthShadow, t)!,
+      vaultAuthButton:
+      LinearGradient.lerp(vaultAuthButton, other.vaultAuthButton, t)!,
+      vaultAuthButtonBorder:
+      Color.lerp(vaultAuthButtonBorder, other.vaultAuthButtonBorder, t)!,
+      vaultAuthTitleAccent:
+      Color.lerp(vaultAuthTitleAccent, other.vaultAuthTitleAccent, t)!,
       isDark: t < 0.5 ? isDark : other.isDark,
     );
   }

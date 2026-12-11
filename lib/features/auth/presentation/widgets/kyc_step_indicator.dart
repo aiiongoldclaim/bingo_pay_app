@@ -13,6 +13,7 @@ class KycStepIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.primary;
+    final onColor = Theme.of(context).colorScheme.onPrimary;
     return Row(
       children: List.generate(totalSteps * 2 - 1, (index) {
         if (index.isOdd) {
@@ -36,11 +37,11 @@ class KycStepIndicator extends StatelessWidget {
           ),
           child: Center(
             child: isDone
-                ? const Icon(Icons.check, color: Colors.white, size: 16)
+                ? Icon(Icons.check, color: onColor, size: 16)
                 : Text(
                     '${step + 1}',
                     style: TextStyle(
-                      color: isCurrent ? Colors.white : color,
+                      color: isCurrent ? onColor : color,
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                     ),
